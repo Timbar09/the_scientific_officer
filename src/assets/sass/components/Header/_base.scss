@@ -27,4 +27,17 @@
       box-shadow: none;
     }
   }
+
+  &__themeToggle {
+    position: relative;
+    transition: flex-direction 100ms ease-in-out;
+    padding-inline: 0;
+    gap: 0;
+
+    .inactive__icon {
+      padding: 0.75em;
+      font-size: 1em;
+      opacity: 0.5;
+    }
+  }
 }

@@ -39,12 +39,28 @@ $border: rem(1) solid clr(primary, 900, 0.1);
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  --app-background: rgb(var(--clr-neutral-100));
+  --app-foreground: rgb(var(--clr-neutral-900));
+
+  color-scheme: light;
+  color: var(--app-foreground);
+  background-color: var(--app-background);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme="dark"] {
+  @each $color, $shades in $dark-colors {
+    @each $shade, $value in $shades {
+      --clr-#{$color}-#{$shade}: #{to-rgb($value)};
+    }
+  }
+
+  --app-background: rgb(var(--clr-neutral-100));
+  --app-foreground: rgb(var(--clr-neutral-900));
+
+  color-scheme: dark;
 }

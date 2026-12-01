@@ -3,10 +3,10 @@
 @each $color, $shade-map in $colors {
   @each $shade, $value in $shade-map {
     .clr-#{$color}-#{$shade} {
-      color: $value;
+      color: clr($color, $shade);
     }
     .bg-#{$color}-#{$shade} {
-      background-color: $value;
+      background-color: clr($color, $shade);
     }
   }
 }

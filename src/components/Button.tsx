@@ -58,7 +58,7 @@ const Button = ({
       : "p-block-1 p-inline-3"
   }`;
   className =
-    `${variantClasses} ${className} ${flexClasses} ${iconClasses}`.trim();
+    `${variantClasses} ${flexClasses} ${iconClasses} ${className}`.trim();
 
   if (to) {
     return (

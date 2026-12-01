@@ -14,6 +14,7 @@ import Videos from "./pages/videos";
 import About from "./pages/about";
 import { AppDataProvider } from "./context/AppDataProvider";
 import { LanguageProvider } from "./context/LanguageProvider";
+import { ThemeProvider } from "./context/ThemeProvider";
 
 import "./assets/sass/index.scss";
 
@@ -56,10 +57,12 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <LanguageProvider>
-      <AppDataProvider>
-        <RouterProvider router={router} />
-      </AppDataProvider>
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <AppDataProvider>
+          <RouterProvider router={router} />
+        </AppDataProvider>
+      </LanguageProvider>
+    </ThemeProvider>
   </StrictMode>,
 );
