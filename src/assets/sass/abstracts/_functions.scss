@@ -1,15 +1,25 @@
+@use "sass:color";
 @use "sass:map";
 @use "sass:math";
 @use "sass:meta";
 @use "color-palette" as *;
 @use "sizes" as *;
 
+@function to-rgb($color) {
+  @return #{color.channel($color, "red", $space: rgb)}
+    #{color.channel($color, "green", $space: rgb)}
+    #{color.channel($color, "blue", $space: rgb)};
+}
+
 @function clr($color, $shade, $opacity: 1) {
   @if map.has-key($colors, $color, $shade) {
-    $base: map.get($colors, $color, $shade);
-    @return rgba($base, $opacity);
+    @if $opacity == 1 {
+      @return rgb(var(--clr-#{$color}-#{$shade}));
+    } @else {
+      @return rgb(var(--clr-#{$color}-#{$shade}) / #{$opacity});
+    }
   } @else {
-    @error '$colors does not have that color!';
+    @error '$colors does not have #{$color}-#{$shade}!';
   }
 }
 
