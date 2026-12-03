@@ -20,6 +20,7 @@ const Header = () => {
   const themeIconProps = {
     name: theme === "light" ? "light_mode" : "dark_mode",
     position: theme === "light" ? "right" : ("left" as "left" | "right"),
+    filled: true,
   };
 
   return (

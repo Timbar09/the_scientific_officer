@@ -5,6 +5,7 @@ import Icon from "./Icon";
 export interface IconProps {
   name: string | null;
   position?: "left" | "right";
+  filled?: boolean;
 }
 
 interface ButtonProps {
@@ -70,7 +71,7 @@ const Button = ({
       >
         {icon && (
           <span className="btn__icon grid">
-            <Icon name={icon.name || ""} />
+            <Icon name={icon.name || ""} filled={icon.filled} />
           </span>
         )}
         {children}
@@ -87,7 +88,7 @@ const Button = ({
     >
       {icon && (
         <span className="btn__icon grid">
-          <Icon name={icon.name || ""} />
+          <Icon name={icon.name || ""} filled={icon.filled} />
         </span>
       )}
       {children}
