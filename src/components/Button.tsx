@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { NavLink } from "react-router";
 
 import Icon from "./Icon";
@@ -45,6 +46,16 @@ const Button = ({
   onClick,
   disabled = false,
 }: ButtonProps) => {
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+  };
+
   if (icon && !icon.position) {
     icon.position = "left";
   }
@@ -67,11 +78,15 @@ const Button = ({
         to={to}
         className={className}
         onClick={disabled ? undefined : onClick}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        onFocus={handleMouseEnter}
+        onBlur={handleMouseLeave}
         aria-disabled={disabled}
       >
         {icon && (
           <span className="btn__icon grid">
-            <Icon name={icon.name || ""} filled={icon.filled} />
+            <Icon name={icon.name || ""} filled={icon.filled || isHovered} />
           </span>
         )}
         {children}
@@ -85,10 +100,14 @@ const Button = ({
       className={className}
       onClick={disabled ? undefined : onClick}
       disabled={disabled}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      onFocus={handleMouseEnter}
+      onBlur={handleMouseLeave}
     >
       {icon && (
         <span className="btn__icon grid">
-          <Icon name={icon.name || ""} filled={icon.filled} />
+          <Icon name={icon.name || ""} filled={icon.filled || isHovered} />
         </span>
       )}
       {children}
