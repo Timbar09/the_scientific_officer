@@ -28,9 +28,7 @@ describe("Layout", () => {
   });
   it("renders the home page by default", () => {
     renderLayout();
-    const homePageElement = screen.getByText(
-      /For Animal Science Professionals/i,
-    );
+    const homePageElement = screen.getByText(/Home Page/i);
     expect(homePageElement).toBeInTheDocument();
   });
 });

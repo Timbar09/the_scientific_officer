@@ -34,10 +34,22 @@
     padding-inline: 0;
     gap: 0;
 
-    .inactive__icon {
+    &--inactiveIcon {
       padding: 0.75em;
       font-size: 1em;
       opacity: 0.5;
+    }
+
+    &--pointer {
+      position: absolute;
+      display: grid;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+
+      &__icon {
+        font-size: 1em;
+      }
     }
   }
 }
